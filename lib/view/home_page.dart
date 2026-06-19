@@ -1,9 +1,10 @@
+import 'package:explicacao_pdm/model/user_model.dart';
 import 'package:flutter/material.dart';
 
 class HomePage extends StatelessWidget {
-  const HomePage(this._nome, {super.key});
+  const HomePage(this._user, {super.key});
 
-  final String _nome;
+  final UserModel _user;
 
   @override
   Widget build(BuildContext context) {
@@ -11,7 +12,9 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(title: const Text('Pagina inicial')),
       body: Center(
         child: SingleChildScrollView(
-          child: Column(children: [Text('Seja Bem-vindo(a) $_nome')]),
+          child: Column(
+            children: [Text('Seja Bem-vindo(a) ${_user.password}')],
+          ),
         ),
       ),
     );
