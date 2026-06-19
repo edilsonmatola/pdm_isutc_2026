@@ -1,3 +1,4 @@
+import 'package:explicacao_pdm/model/user_model.dart';
 import 'package:flutter/material.dart';
 
 import 'home_page.dart';
@@ -5,10 +6,10 @@ import 'home_page.dart';
 class CreateAccountPage extends StatelessWidget {
   const CreateAccountPage({super.key});
 
-  void navegarParaHome(BuildContext context, String nome) {
+  void navegarParaHome(BuildContext context, UserModel user) {
     Navigator.of(
       context,
-    ).push(MaterialPageRoute(builder: (context) => HomePage(nome)));
+    ).push(MaterialPageRoute(builder: (context) => HomePage(user)));
   }
 
   @override

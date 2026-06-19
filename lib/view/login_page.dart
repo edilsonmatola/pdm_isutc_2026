@@ -1,5 +1,6 @@
-import 'package:explicacao_pdm/create_account_page.dart';
-import 'package:explicacao_pdm/home_page.dart';
+import 'package:explicacao_pdm/model/user_model.dart';
+import 'package:explicacao_pdm/view/create_account_page.dart';
+import 'package:explicacao_pdm/view/home_page.dart';
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatelessWidget {
@@ -7,13 +8,14 @@ class LoginPage extends StatelessWidget {
 
   final _chaveFormulario = GlobalKey<FormState>();
 
-  void navegarParaHome({required BuildContext context, required String nome}) {
+  void navegarParaHome({required BuildContext context, required UserModel user}) {
     Navigator.of(
       context,
-    ).push(MaterialPageRoute(builder: (context) => HomePage(nome)));
+    ).push(MaterialPageRoute(builder: (context) => HomePage(user)));
   }
 
   final _nome = TextEditingController();
+  final _password = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -45,7 +47,7 @@ class LoginPage extends StatelessWidget {
                 ),
                 SizedBox(height: 16),
                 TextFormField(
-                  //* VOSSO DOCENTE
+                  controller: _password,
                   validator: (String? texto) {
                     if ((texto == null) || (texto.isEmpty)) {
                       return "Por favor insira uma palavra-passe";
@@ -63,7 +65,9 @@ class LoginPage extends StatelessWidget {
                   child: Text('Entrar'),
                   onPressed: () {
                     if (_chaveFormulario.currentState!.validate()) {
-                      navegarParaHome(nome: _nome.text, context: context);
+                      final user = UserModel(_nome.text, _password.text);
+
+                      navegarParaHome(user: user, context: context);
                     }
                   },
                 ),
