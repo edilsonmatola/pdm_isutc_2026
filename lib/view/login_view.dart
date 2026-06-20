@@ -1,21 +1,19 @@
-import 'package:explicacao_pdm/model/user_model.dart';
-import 'package:explicacao_pdm/view/create_account_page.dart';
-import 'package:explicacao_pdm/view/home_page.dart';
 import 'package:flutter/material.dart';
 
-class LoginPage extends StatelessWidget {
-  LoginPage({super.key});
+import 'home_view.dart';
+
+class LoginView extends StatelessWidget {
+  LoginView({super.key});
 
   final _chaveFormulario = GlobalKey<FormState>();
 
-  void navegarParaHome({required BuildContext context, required UserModel user}) {
+  void navegarParaHome({required BuildContext context, required String nome}) {
     Navigator.of(
       context,
-    ).push(MaterialPageRoute(builder: (context) => HomePage(user)));
+    ).pushReplacement(MaterialPageRoute(builder: (context) => HomeView()));
   }
 
   final _nome = TextEditingController();
-  final _password = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +45,7 @@ class LoginPage extends StatelessWidget {
                 ),
                 SizedBox(height: 16),
                 TextFormField(
-                  controller: _password,
+                  //* VOSSO DOCENTE
                   validator: (String? texto) {
                     if ((texto == null) || (texto.isEmpty)) {
                       return "Por favor insira uma palavra-passe";
@@ -65,23 +63,9 @@ class LoginPage extends StatelessWidget {
                   child: Text('Entrar'),
                   onPressed: () {
                     if (_chaveFormulario.currentState!.validate()) {
-                      final user = UserModel(_nome.text, _password.text);
-
-                      navegarParaHome(user: user, context: context);
+                      navegarParaHome(nome: _nome.text, context: context);
                     }
                   },
-                ),
-                SizedBox(height: 16),
-                TextButton(
-                  onPressed: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (context) => CreateAccountPage(),
-                      ),
-                    );
-                  },
-                  child: Text('Ainda não tem uma conta? Crie uma!'),
                 ),
               ],
             ),

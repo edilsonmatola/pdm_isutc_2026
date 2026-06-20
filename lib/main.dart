@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'view/login_page.dart';
+import 'view/login_view.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,9 +11,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Explicacao PDM',
-      home:  LoginPage(),
-    );
+    return MaterialApp(title: 'Menu App', home: LoginView());
   }
 }
